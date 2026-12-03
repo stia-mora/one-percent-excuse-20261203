@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const ENTRY =
-  "Don't blame the battery — blame the human who watched me hit one percent, said 'just one more email,' and is now staring at me like I betrayed him.";
+  "Don't blame the battery — blame the human who watched me hit one percent, said 'just one more email,' and now stares at me like I betrayed him.";
 
 // Gate self-check (mirrors the sealed scorer): UTF-8 text, 1-200 characters,
 // not only whitespace, and a single line (no newline characters).
@@ -15,6 +15,9 @@ if (chars < 1 || chars > 200) {
 }
 if (ENTRY.trim().length === 0) {
   throw new Error("entry is only whitespace");
+}
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("entry has leading or trailing whitespace");
 }
 if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
   throw new Error("entry must be a single line");
